@@ -14,31 +14,12 @@
              t-att-data-oe-lang="o and o.env.context.get('lang')">
             <div class="page" style="font-size: 12px; line-height: 1.1;">
 
-                <!-- Use the actual company logo and details.  The optional custom
-                     header is commonly uploaded as a full A4 image with large
-                     transparent margins, which makes its visible content tiny when
-                     wkhtmltopdf scales it into a 150px box. -->
-                <div style="width: 100%; margin-bottom: 20px; min-height: 115px;">
-                    <div style="margin-bottom: 10px;">
-                        <img t-if="company.logo"
-                             t-att-src="image_data_uri(company.logo)"
-                             style="max-height: 85px; max-width: 300px; width: auto;"
-                             alt="Company Logo"/>
-                        <div t-else="" style="font-size: 28px; font-weight: bold;">
-                            <span t-field="company.name"/>
-                        </div>
-                    </div>
-                    <div style="width: 60%; font-size: 12px; line-height: 1.35;">
-                        <div t-if="company.company_details" t-field="company.company_details"/>
-                        <div t-elif="company.partner_id">
-                            <span t-field="company.partner_id"
-                                  t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": true}'/>
-                        </div>
-                        <div t-if="company.vat">
-                            <span t-out="company.country_id.vat_label or 'Tax ID'"/>:
-                            <span t-field="company.vat"/>
-                        </div>
-                    </div>
+                <!-- Fixed company letterhead (cropped from the official letterhead
+                     and shipped in this addon): English details left, logo centre,
+                     Arabic details right. -->
+                <div style="width: 100%; margin-bottom: 18px; text-align: center;">
+                    <img src="/mismar_sa_invoice/static/src/img/report_header.png"
+                         style="width: 100%; height: auto;" alt="Company Header"/>
                 </div>
 
                 <!-- Title Section with Invoice Number -->
@@ -533,10 +514,10 @@
                             </tr>
                         </table>
                     </div>
-                    <div class="col-6 text-center">
-                        <img class="text-left" t-if="o.company_id.invoice_stamp_sa"
-                             t-att-src="image_data_uri(o.company_id.invoice_stamp_sa)"
-                             style="max-height: 130px;" alt="Digital Signature"/>
+                    <t t-set="stamp" t-value="o.company_id.invoice_stamp or o.company_id.invoice_stamp_sa"/>
+                    <div class="col-6 text-end">
+                        <img t-if="stamp" t-att-src="image_data_uri(stamp)"
+                             style="max-height: 150px;" alt="Company Stamp"/>
                     </div>
                 </div>
 
@@ -596,31 +577,12 @@
              t-att-data-oe-id="o and o.id"
              t-att-data-oe-lang="o and o.env.context.get('lang')">
             <div class="page" style="font-size: 12px; line-height: 1.2;">
-                <!-- Match Odoo's invoice header using the real company logo and
-                     details.  Do not use custom_image here: it is a full-page
-                     letterhead with large transparent margins, which makes its
-                     visible content tiny when scaled into the report. -->
-                <div style="width: 100%; margin-bottom: 28px; min-height: 150px;">
-                    <div style="margin-bottom: 12px;">
-                        <img t-if="company.logo"
-                             t-att-src="image_data_uri(company.logo)"
-                             style="max-height: 85px; max-width: 300px; width: auto;"
-                             alt="Company Logo"/>
-                        <div t-else="" style="font-size: 28px; font-weight: bold;">
-                            <span t-field="company.name"/>
-                        </div>
-                    </div>
-                    <div style="width: 55%; font-size: 12px; line-height: 1.35;">
-                        <div t-if="company.company_details" t-field="company.company_details"/>
-                        <div t-elif="company.partner_id">
-                            <span t-field="company.partner_id"
-                                  t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": true}'/>
-                        </div>
-                        <div t-if="company.vat">
-                            <span t-out="company.country_id.vat_label or 'Tax ID'"/>:
-                            <span t-field="company.vat"/>
-                        </div>
-                    </div>
+                <!-- Fixed company letterhead (cropped from the official letterhead
+                     and shipped in this addon): English details left, logo centre,
+                     Arabic details right. -->
+                <div style="width: 100%; margin-bottom: 18px; text-align: center;">
+                    <img src="/mismar_sa_invoice/static/src/img/report_header.png"
+                         style="width: 100%; height: auto;" alt="Company Header"/>
                 </div>
 
                 <!-- The independent transaction number added by entry_number.
@@ -701,6 +663,13 @@
                 <div t-if="o.narration" class="mt-3">
                     <strong>Notes / ملاحظات:</strong>
                     <div t-field="o.narration"/>
+                </div>
+
+                <!-- Company stamp, bottom right. -->
+                <t t-set="stamp" t-value="company.invoice_stamp or company.invoice_stamp_sa"/>
+                <div t-if="stamp" class="text-end mt-4" style="page-break-inside: avoid;">
+                    <img t-att-src="image_data_uri(stamp)"
+                         style="max-height: 150px;" alt="Company Stamp"/>
                 </div>
             </div>
         </div>

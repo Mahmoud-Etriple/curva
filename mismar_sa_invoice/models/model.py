@@ -60,7 +60,7 @@ class AccountEinv(models.Model):
 class CompanyEinv(models.Model):
     _inherit = 'res.company'
 
-    invoice_stamp_sa = fields.Binary(string="Invoice Stamp", attachment=True, store=True)
+    invoice_stamp_sa = fields.Binary(string="Invoice Stamp (SA, legacy)", attachment=True, store=True)
 
 
 class ResPartnerBank(models.Model):
